@@ -1,0 +1,118 @@
+🌐 Smart Internship Allocation System – Website Functionality
+
+1️⃣ Landing Page (Public)
+
+👉 First page anyone sees.
+	•	Hero section with project logo + slogan (e.g., “Fair & Smart Internship Allocation for Every Student”).
+	•	Call-to-action buttons: Login | Register.
+	•	Features overview: “AI Matching”, “Fair Allocation”, “Transparency Dashboard”.
+	•	About PM Internship Scheme (short description).
+
+⸻
+
+2️⃣ Authentication System
+
+👉 Every user must register & login.
+	•	Roles:
+	•	Student 👨‍🎓
+	•	Industry 🏢
+	•	Admin 🛠️
+	•	Uses JWT-based login (email + password).
+	•	Session persists securely.
+
+⸻
+
+3️⃣ Student Dashboard
+
+👨‍🎓 For students applying for internships.
+
+Features:
+	•	Profile Setup: Enter personal info (name, email, college, location).
+	•	Skills Input: Add technical + soft skills.
+	•	Upload Resume: PDF file → backend parses skills automatically.
+	•	Internship Recommendations:
+	•	AI (Gemini API) matches student skills with internships posted by industries.
+	•	Shows a ranked list of best-fit internships.
+	•	Each card shows: Internship Title, Company, Stipend, Relevance % (match score).
+	•	Apply to Internship (one-click apply).
+	•	Track Applications (Pending | Selected | Rejected).
+
+⸻
+
+4️⃣ Industry Dashboard
+
+🏢 For companies offering internships.
+
+Features:
+	•	Post Internship:
+	•	Title, Description, Required Skills, Duration, Stipend, Location.
+	•	View Student Matches:
+	•	AI suggests best-fit candidates for the internship.
+	•	Shows match score + resume preview.
+	•	Select / Reject Students: Industry can shortlist candidates.
+	•	Manage Posted Internships: Edit or close postings.
+
+⸻
+
+5️⃣ Admin Dashboard
+
+🛠️ For government/admin team managing fairness.
+
+Features:
+	•	Monitor Allocations: See real-time data of students placed vs not placed.
+	•	Fairness Insights:
+	•	Urban vs Rural distribution.
+	•	State-wise allocation.
+	•	Gender balance.
+	•	Approve / Override Matches: Admin can adjust AI recommendations.
+	•	Analytics Dashboard: Graphs & charts (using Recharts) showing:
+	•	Number of internships posted.
+	•	Students applied vs selected.
+	•	Skill gaps (skills in demand vs skills students have).
+
+⸻
+
+6️⃣ AI-Powered Recommendation Engine
+
+✨ Core of the system.
+	•	Uses Google Gemini API.
+	•	Input: Student skills + Resume + Internship requirements.
+	•	Output:
+	•	Ranked matches with reasoning (e.g., “Student has Python, ML, and SQL which match 80% of internship requirements”).
+	•	Ensures fair allocation: system balances matches so not only Tier-1 city students get selected.
+
+⸻
+
+7️⃣ Database (MongoDB)
+	•	students: profile, skills, resume link, applications.
+	•	industries: internship postings.
+	•	allocations: student-internship matches + AI score.
+	•	admins: monitoring & fairness rules.
+
+⸻
+
+8️⃣ Security & Deployment
+	•	All passwords encrypted (bcrypt).
+	•	JWT tokens for authentication.
+	•	CORS enabled for frontend-backend communication.
+	•	Deploy flow:
+	•	Frontend → Netlify/Vercel.
+	•	Backend → AWS/GCP/Render.
+	•	Database → MongoDB Atlas.
+
+⸻
+
+🔄 End-to-End Flow
+	1.	Student registers → adds skills + resume.
+	2.	Industry posts internship → adds requirements.
+	3.	AI Model (Gemini) → matches students with internships.
+	4.	Student sees recommendations → applies.
+	5.	Industry shortlists candidates → selects.
+	6.	Admin monitors fairness → ensures balance.
+
+⸻
+
+✨ So basically:
+	•	Students get AI-powered recommendations.
+	•	Industries find the best candidates easily.
+	•	Admins ensure fair, transparent allocation.
