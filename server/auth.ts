@@ -63,7 +63,9 @@ export function setupAuth(app: Express) {
 
   app.post("/api/register", async (req, res, next) => {
     try {
-      const { email, username } = req.body;
+      const { email, username, role } = req.body;
+      console.log("[REGISTER] Received role:", role);
+      console.log("[REGISTER] Full request body:", req.body);
       
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
@@ -75,16 +77,22 @@ export function setupAuth(app: Express) {
         return res.status(400).json({ message: "Username already exists" });
       }
 
-      const user = await storage.createUser({
+      const userToCreate = {
         ...req.body,
         password: await hashPassword(req.body.password),
-      });
+      };
+      console.log("[REGISTER] Creating user with role:", userToCreate.role);
+      
+      const user = await storage.createUser(userToCreate);
+      console.log("[REGISTER] Created user with role:", user.role);
 
       req.login(user, (err) => {
         if (err) return next(err);
+        console.log("[REGISTER] Logged in user with role:", user.role);
         res.status(201).json(user);
       });
     } catch (error) {
+      console.error("[REGISTER] Error:", error);
       next(error);
     }
   });

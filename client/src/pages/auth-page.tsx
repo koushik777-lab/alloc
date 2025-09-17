@@ -60,16 +60,24 @@ export default function AuthPage() {
 
   // Redirect if already authenticated
   if (user) {
+    console.log("[AUTH PAGE] User authenticated with role:", user.role);
+    console.log("[AUTH PAGE] Full user object:", user);
     switch (user.role) {
       case "student":
+        console.log("[AUTH PAGE] Redirecting to /student");
         setLocation("/student");
         break;
       case "industry":
+        console.log("[AUTH PAGE] Redirecting to /industry");
         setLocation("/industry");
         break;
       case "admin":
+        console.log("[AUTH PAGE] Redirecting to /admin");
         setLocation("/admin");
         break;
+      default:
+        console.log("[AUTH PAGE] Unknown role, redirecting to /student");
+        setLocation("/student");
     }
     return null;
   }
